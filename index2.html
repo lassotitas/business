@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GenZ-ius Tuitions | Smart Learning for Cool Kids</title>
+    <style>
+        /* --- Color Palette & Global Styles --- */
+        :root {
+            --primary-pink: #ff85a2;
+            --light-pink: #fbc4ab;
+            --pastel-bg: #fff0f3;
+            --text-dark: #4a4a4a;
+            --accent-purple: #b388ff;
+            --white: #ffffff;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--pastel-bg);
+            color: var(--text-dark);
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* --- CSS Animations (Birds, Bunnies, Clouds) --- */
+        @keyframes fly {
+            0% { transform: translateX(-10%) translateY(0px) scale(0.8); }
+            50% { transform: translateX(50vw) translateY(-20px) scale(1); }
+            100% { transform: translateX(110vw) translateY(0px) scale(0.8); }
+        }
+
+        @keyframes hop {
+            0%, 100% { transform: translateY(0) scaleX(1); }
+            50% { transform: translateY(-15px) scaleX(0.9); }
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        /* Animated Elements */
+        .animated-bird {
+            position: absolute;
+            top: 10%;
+            font-size: 2rem;
+            animation: fly 25s linear infinite;
+            z-index: 1;
+            user-select: none;
+        }
+
+        .animated-bunny {
+            position: fixed;
+            bottom: 20px;
+            right: 40px;
+            font-size: 3rem;
+            animation: hop 1.5s ease-in-out infinite;
+            z-index: 10;
+            cursor: pointer;
+        }
+
+        /* --- Header / Hero Section --- */
+        header {
+            background: linear-gradient(135deg, var(--primary-pink), var(--light-pink));
+            color: var(--white);
+            text-align: center;
+            padding: 5rem 1rem 4rem 1rem;
+            border-bottom-left-radius: 50px;
+            border-bottom-right-radius: 50px;
+            position: relative;
+            box-shadow: 0 8px 20px rgba(255, 133, 162, 0.2);
+        }
+
+        header h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+        }
+
+        header p {
+            font-size: 1.3rem;
+            font-weight: 500;
+            opacity: 0.9;
+        }
+
+        .badge-container {
+            margin-top: 1.5rem;
+        }
+
+        .badge {
+            background-color: rgba(255, 255, 255, 0.3);
+            padding: 0.5rem 1.2rem;
+            border-radius: 20px;
+            font-weight: bold;
+            display: inline-block;
+            margin: 0.5rem;
+            backdrop-filter: blur(5px);
+        }
+
+        /* --- Main Layout --- */
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 2rem 1rem;
+        }
+
+        section {
+            background: var(--white);
+            padding: 2.5rem;
+            border-radius: 30px;
+            margin-bottom: 2.5rem;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.03);
+            border: 2px solid rgba(255, 133, 162, 0.1);
+            position: relative;
+        }
+
+        h2 {
+            color: var(--primary-pink);
+            margin-bottom: 1.5rem;
+            font-size: 2rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        /* --- Section: About Me (Gen Z Vibe) --- */
+        .vibe-tagline {
+            font-style: italic;
+            font-weight: 600;
+            color: var(--accent-purple);
+            margin-bottom: 1rem;
+        }
+
+        /* --- Section: Qualifications (With Hover Links) --- */
+        .timeline {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .timeline-item {
+            padding: 1.5rem;
+            border-left: 4px solid var(--primary-pink);
+            background: var(--pastel-bg);
+            border-radius: 0 20px 20px 0;
+            transition: transform 0.2s ease;
+        }
+
+        .timeline-item:hover {
+            transform: scale(1.02);
+        }
+
+        .school-link {
+            color: var(--primary-pink);
+            text-decoration: none;
+            font-weight: bold;
+            position: relative;
+            display: inline-block;
+        }
+
+        .school-link::after {
+            content: " 📍 Click to view map location";
+            font-size: 0.85rem;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            color: var(--accent-purple);
+        }
+
+        .school-link:hover::after {
+            opacity: 1;
+        }
+
+        .score {
+            float: right;
+            background: var(--white);
+            padding: 0.3rem 0.8rem;
+            border-radius: 15px;
+            font-weight: bold;
+            color: var(--primary-pink);
+            border: 1px solid var(--light-pink);
+        }
+
+        /* --- Section: Subjects & Classes --- */
+        .grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+        }
+
+        @media (max-width: 768px) {
+            .grid { grid-template-columns: 1fr; }
+        }
+
+        .card {
+            background: var(--pastel-bg);
+            padding: 1.5rem;
+            border-radius: 20px;
+            border: 1px dashed var(--primary-pink);
+        }
+
+        .card h3 {
+            color: var(--accent-purple);
+            margin-bottom: 0.8rem;
+        }
+
+        .subject-list {
+            list-style-type: none;
+        }
+
+        .subject-list li {
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .subject-list li::before {
+            content: "✨";
+        }
+
+        /* --- Footer & Contact --- */
+        footer {
+            background-color: var(--white);
+            text-align: center;
+            padding: 3rem 1rem;
+            border-top-left-radius: 50px;
+            border-top-right-radius: 50px;
+            box-shadow: 0 -5px 20px rgba(0,0,0,0.02);
+        }
+
+        footer h3 {
+            margin-bottom: 1rem;
+            color: var(--primary-pink);
+        }
+
+        .contact-links {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            flex-wrap: wrap;
+            margin-top: 1.5rem;
+        }
+
+        .contact-btn {
+            background: linear-gradient(135deg, var(--primary-pink), var(--accent-purple));
+            color: var(--white);
+            padding: 0.8rem 1.8rem;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: bold;
+            box-shadow: 0 4px 15px rgba(255, 133, 162, 0.3);
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .contact-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(255, 133, 162, 0.5);
+        }
+
+        /* Stickers / Decorative Accents */
+        .sticker {
+            position: absolute;
+            font-size: 2.5rem;
+            animation: float 4s ease-in-out infinite;
+            user-select: none;
+            opacity: 0.8;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Animated Background Elements -->
+    <div class="animated-bird">🕊️</div>
+    <div class="animated-bunny" onclick="playSecretSound()">🐇</div>
+
+    <!-- Header Section -->
+    <header>
+        <span class="sticker" style="top: 10px; left: 10px;">💅</span>
+        <span class="sticker" style="top: 20px; right: 20px;">⭐</span>
+        <h1>GenZ-ius Tuitions 🚀</h1>
+        <p>Where Study Time Meets Vibe Time! Clear Concepts, Zero Boring Lectures.</p>
+        
+        <div class="badge-container">
+            <span class="badge">🌐 Online Classes Available</span>
+            <span class="badge">🏠 Offline Home Batches</span>
+        </div>
+    </header>
+
+    <div class="container">
+
+        <!-- About Me Section -->
+        <section id="about">
+            <span class="sticker" style="bottom: 10px; right: 10px;">⚡</span>
+            <h2>About Your Mentor 👩‍💻</h2>
+            <p class="vibe-tagline">"I don't just teach, I understand the assignment."</p>
+            <p>
+                Hey! I'm <strong>Titas Guria</strong> (19+). I'm currently pursuing my **B.Tech in CSE with a specialization in AI & ML**. 
+                Being a current student myself, I know exactly where traditional learning gets exhausting. I speak your language, 
+                understand school stress, and break down complex textbook concepts into easy, relatable logical fragments.
+            </p>
+        </section>
+
+        <!-- Subjects Section -->
+        <section id="subjects">
+            <h2>What We Cover 📚</h2>
+            <div class="grid">
+                <div class="card">
+                    <h3>Classes 1 - 8</h3>
+                    <p style="margin-bottom: 0.5rem; font-weight: bold; color: var(--primary-pink);">All Core Subjects Covered:</p>
+                    <ul class="subject-list">
+                        <li>Mathematics & Science (P.C.B)</li>
+                        <li>Social Studies (History & Geography)</li>
+                        <li>Bengali & English</li>
+                        <li>Computer Science & EVS</li>
+                    </ul>
+                </div>
+                <div class="card">
+                    <h3>Classes 9 - 12</h3>
+                    <p style="margin-bottom: 0.5rem; font-weight: bold; color: var(--accent-purple);">Specialized Tracks:</p>
+                    <ul class="subject-list">
+                        <li>English Language & Literature</li>
+                        <li>Computer Applications / Computer Science</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- Teacher Profile / Qualifications Section -->
+        <section id="profile">
+            <span class="sticker" style="top: -10px; right: 20px;">🎓</span>
+            <h2>Teacher Profile & Track Record 🏆</h2>
+            <div class="timeline">
+                
+                <div class="timeline-item">
+                    <span class="score">91.8%</span>
+                    <h3>Class 10 (ICSE Boards)</h3>
+                    <p>Graduated from 
+                        <a class="school-link" href="https://maps.google.com/?q=St+Stephens+School+Dumdum" target="_blank">
+                            St. Stephen's School, Dum Dum
+                        </a>
+                    </p>
+                </div>
+
+                <div class="timeline-item">
+                    <span class="score">82.6%</span>
+                    <h3>Class 12 (CBSE Boards)</h3>
+                    <p>Graduated from 
+                        <a class="school-link" href="https://maps.google.com/?q=Salt+Lake+Siksha+Niketan" target="_blank">
+                            Salt Lake Siksha Niketan
+                        </a>
+                    </p>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Preferred Locations Section -->
+        <section id="locations">
+            <h2>Preferred Locations 📍</h2>
+            <p>Based in <strong>Rajarhat Newtown</strong>. Serving offline tuitions around the following jurisdictions:</p>
+            <div class="badge-container" style="text-align: left;">
+                <span class="badge" style="background-color: var(--pastel-bg); color: var(--text-dark); border: 1px solid var(--primary-pink);">Narayanpur PS</span>
+                <span class="badge" style="background-color: var(--pastel-bg); color: var(--text-dark); border: 1px solid var(--primary-pink);">Rajarhat PS</span>
+                <span class="badge" style="background-color: var(--pastel-bg); color: var(--text-dark); border: 1px solid var(--primary-pink);">Baguihati PS</span>
+            </div>
+        </section>
+
+    </div>
+
+    <!-- Footer / Contact Section -->
+    <footer>
+        <h3>Let's Level Up Your Grades! 💖</h3>
+        <p>Book a demo session or clear your queries directly via call or email.</p>
+        
+        <div class="contact-links">
+            <a href="tel:+919875383237" class="contact-btn">📞 Call: +91 9875383237</a>
+            <a href="mailto:titasguria.work@gmail.com" class="contact-btn">✉️ Email Me</a>
+        </div>
+        <p style="margin-top: 2rem; font-size: 0.85rem; opacity: 0.6;">&copy; 2026 GenZ-ius Tuitions. Made with ✨ for smart minds.</p>
+    </footer>
+
+    <!-- Interactive JS Functionality -->
+    <script>
+        // Fun interactive easter egg when clicking the hopping bunny
+        function playSecretSound() {
+            alert("🥕 Boing! You found the study bunny. Ready to finish your homework early today?");
+        }
+
+        // Randomly reposition the stickers slightly on fresh loads to feel dynamic
+        document.querySelectorAll('.sticker').forEach(sticker => {
+            const randomDelay = Math.random() * 2;
+            sticker.style.animationDelay = `${randomDelay}s`;
+        });
+    </script>
+</body>
+</html>
